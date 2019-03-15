@@ -103,7 +103,11 @@ git checkout r4.0
 
 git checkout -b VSD-XXX
 
+#### If not a squash commit:
 git cherry-pick 75af506986bdf39753b8d08aff5d16ad188c5717 -m 1
+
+#### If squash commit:
+git cherry-pick 75af506986bdf39753b8d08aff5d16ad188c5717
 
 git push origin VSD-XXX
 
