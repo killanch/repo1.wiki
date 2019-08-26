@@ -1,1 +1,12 @@
-Hi
+### Empty buckets with dateHistogram:
+```
+"date_histogram": {
+    "field": "timestamp",
+    "interval": "{{interval:1m}}",
+    "min_doc_count": 0,
+    "extended_bounds": {
+        "min": "{{startTime:now-15m}}",
+        "max": "{{endTime:now}}"
+    }
+}
+```
