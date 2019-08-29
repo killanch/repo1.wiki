@@ -15,3 +15,6 @@
     curl -XGET 'http://localhost:9200'
 
     curl -XGET 'http://localhost:9200/_cluster/health'
+
+### Linux - Check open ports
+    lsof -i -P -n | grep LISTEN
