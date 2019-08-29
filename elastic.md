@@ -16,5 +16,8 @@
 
     curl -XGET 'http://localhost:9200/_cluster/health'
 
+### Kibana status
+    curl -XGET http://localhost:5601/status -I
+
 ### Linux - Check open ports
     lsof -i -P -n | grep LISTEN
