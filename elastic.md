@@ -10,3 +10,6 @@
     }
 }
 ```
+
+### Status
+    curl -XGET 'http://localhost:9200'
