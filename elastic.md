@@ -19,5 +19,8 @@
 ### Kibana status
     curl -XGET http://localhost:5601/status -I
 
+### Kibana config
+    server.host: "0.0.0.0"
+
 ### Linux - Check open ports
     lsof -i -P -n | grep LISTEN
