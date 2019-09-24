@@ -1,3 +1,8 @@
+### elastic config default location
+```
+/etc/elasticsearch/elasticsearch.yml
+```
+
 ### Empty buckets with dateHistogram:
 ```
 "date_histogram": {
