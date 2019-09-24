@@ -29,3 +29,19 @@
 
 ### Linux - Check open ports
     lsof -i -P -n | grep LISTEN
+
+### Snapshot config
+1. ````systemctl status elasticsearch````
+2. update /etc/elasticsearch/elasticsearch.yml ```path.repo: ["/opt/kib/backup"]```
+3. ````systemctl restart elasticsearch````
+4. Issue PUT, 
+    https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup
+    ````
+    {
+        "type": "fs",
+        "settings": {
+            "location": "my_backup_location"
+        }
+    }
+    ````
+This will create `my_backup_location` in `/opt/kib/backup`
