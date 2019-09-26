@@ -37,14 +37,51 @@ Configure backup directory:
 3. ````systemctl restart elasticsearch````
 
 #### Repository Configuration
-1. Issue PUT, 
+Issue PUT, 
     https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup
     ````
     {
         "type": "fs",
         "settings": {
-            "location": "kibana_backup"
+            "location": "my_backup",
+            "compress": true
         }
     }
     ````
-This will create `kibana_backup` in `/opt/kibana/backups`
+This will create `my_backup` in `/opt/kibana/backups`
+
+### Snapshot
+1. Issue PUT, 
+    https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index?wait_for_completion=true
+````
+{
+    "indices": "kibana_1,kibana_task_manager",
+    "ignore_unavailable": true,
+    "include_global_state": false
+}
+
+Response:
+````
+{
+    "snapshot": {
+        "snapshot": "snapshot_kibana_index",
+        "uuid": "rMd9pWAJRmGk9fyEOOxhyg",
+        "version_id": 6070099,
+        "version": "6.7.0",
+        "indices": [],
+        "include_global_state": false,
+        "state": "SUCCESS",
+        "start_time": "2019-09-26T19:08:17.888Z",
+        "start_time_in_millis": 1569524897888,
+        "end_time": "2019-09-26T19:08:17.904Z",
+        "end_time_in_millis": 1569524897904,
+        "duration_in_millis": 16,
+        "failures": [],
+        "shards": {
+            "total": 0,
+            "failed": 0,
+            "successful": 0
+        }
+    }
+}
+````
