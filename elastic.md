@@ -30,7 +30,7 @@
 ### Linux - Check open ports
     lsof -i -P -n | grep LISTEN
 
-### Snapshot config
+### Snapshots
 Configure backup directory:
 1. ````systemctl status elasticsearch````
 2. update /etc/elasticsearch/elasticsearch.yml ```path.repo: ["/opt/kibana/backups"]```
@@ -50,8 +50,8 @@ Issue PUT,
     ````
 This will create `my_backup` in `/opt/kibana/backups`
 
-### Snapshot
-1. Issue PUT, 
+#### Issue Snapshot
+Issue PUT, 
     https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index?wait_for_completion=true
 ````
 {
@@ -59,6 +59,7 @@ This will create `my_backup` in `/opt/kibana/backups`
     "ignore_unavailable": true,
     "include_global_state": false
 }
+````
 
 Response:
 ````
