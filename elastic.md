@@ -55,7 +55,7 @@ Issue PUT,
     https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index?wait_for_completion=true
 ````
 {
-    "indices": "kibana_1,kibana_task_manager",
+    "indices": ".kibana_1,.kibana_task_manager",
     "ignore_unavailable": true,
     "include_global_state": false
 }
@@ -66,22 +66,25 @@ Response:
 {
     "snapshot": {
         "snapshot": "snapshot_kibana_index",
-        "uuid": "rMd9pWAJRmGk9fyEOOxhyg",
+        "uuid": "mYrZXaPzRsyQSoXWCq4pbA",
         "version_id": 6070099,
         "version": "6.7.0",
-        "indices": [],
+        "indices": [
+            ".kibana_1",
+            ".kibana_task_manager"
+        ],
         "include_global_state": false,
         "state": "SUCCESS",
-        "start_time": "2019-09-26T19:08:17.888Z",
-        "start_time_in_millis": 1569524897888,
-        "end_time": "2019-09-26T19:08:17.904Z",
-        "end_time_in_millis": 1569524897904,
-        "duration_in_millis": 16,
+        "start_time": "2019-09-26T20:46:28.370Z",
+        "start_time_in_millis": 1569530788370,
+        "end_time": "2019-09-26T20:46:28.853Z",
+        "end_time_in_millis": 1569530788853,
+        "duration_in_millis": 483,
         "failures": [],
         "shards": {
-            "total": 0,
+            "total": 2,
             "failed": 0,
-            "successful": 0
+            "successful": 2
         }
     }
 }
