@@ -30,6 +30,17 @@
 ### Linux - Check open ports
     lsof -i -P -n | grep LISTEN
 
+### Set up
+```
+mkdir -p /opt/kibana/backups
+chmod 777 /opt/kibana/backups
+mv /tmp/kibana-6.7.0-linux-x86_64.tar.gz /opt/kibana/
+cd /opt/kibana/
+gunzip kibana-6.7.0-linux-x86_64.tar.gz
+tar xf kibana-6.7.0-linux-x86_64.tar 
+vi ./kibana-6.7.0-linux-x86_64/config/kibana.yml and update server.host to 0.0.0.0
+nohup ./kibana-6.7.0-linux-x86_64/bin/kibana&
+```
 ### Snapshots
 Configure backup directory:
 1. ````systemctl status elasticsearch````
