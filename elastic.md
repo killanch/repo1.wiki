@@ -48,22 +48,20 @@ Configure backup directory:
 3. ````systemctl restart elasticsearch````
 
 #### Repository Configuration
-Issue PUT, 
-    https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup
-    ````
-    {
-        "type": "fs",
-        "settings": {
-            "location": "my_backup",
-            "compress": true
-        }
+Issue PUT `https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup`
+````
+{
+    "type": "fs",
+    "settings": {
+        "location": "my_backup",
+        "compress": true
     }
-    ````
+}
+````
 This will create `my_backup` in `/opt/kibana/backups`
 
 #### Issue Snapshot
-Issue PUT, 
-    https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index?wait_for_completion=true
+Issue PUT `https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index?wait_for_completion=true`
 ````
 {
     "indices": ".kibana_1,.kibana_task_manager",
@@ -100,3 +98,6 @@ Response:
     }
 }
 ````
+
+#### Restore Snapshot
+Issue POST `https://andcvtb01.an.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index/_restore`
