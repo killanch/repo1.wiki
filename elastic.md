@@ -31,17 +31,20 @@
     lsof -i -P -n | grep LISTEN
 
 ### Snapshot config
+Configure backup directory:
 1. ````systemctl status elasticsearch````
-2. update /etc/elasticsearch/elasticsearch.yml ```path.repo: ["/opt/kib/backup"]```
+2. update /etc/elasticsearch/elasticsearch.yml ```path.repo: ["/opt/kibana/backups"]```
 3. ````systemctl restart elasticsearch````
-4. Issue PUT, 
+
+#### Repository Configuration
+1. Issue PUT, 
     https://badcvtb03.ba.nuagenetworks.net:6200/_snapshot/my_backup
     ````
     {
         "type": "fs",
         "settings": {
-            "location": "my_backup_location"
+            "location": "kibana_backup"
         }
     }
     ````
-This will create `my_backup_location` in `/opt/kib/backup`
+This will create `kibana_backup` in `/opt/kibana/backups`
