@@ -98,6 +98,8 @@ Response:
     }
 }
 ````
+##### All Indices
+`https://badcvtb01.ba.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_all?wait_for_completion=true`
 
 #### Restore Snapshot
 Issue POST `https://andcvtb01.an.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index/_restore`
