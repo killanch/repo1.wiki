@@ -103,3 +103,9 @@ Response:
 
 #### Restore Snapshot
 Issue POST `https://andcvtb01.an.nuagenetworks.net:6200/_snapshot/my_backup/snapshot_kibana_index/_restore`
+
+### Dump using https://github.com/taskrabbit/elasticsearch-dump
+    export NODE_TLS_REJECT_UNAUTHORIZED=0
+    elasticdump --input=https://source:6200/dpi_flowstats-2019-12-18 --output=http://localhost:6200/dpi_flowstats-2019-12-18 --type=analyzer
+    elasticdump --input=https://source:6200/dpi_flowstats-2019-12-18 --output=http://localhost:6200/dpi_flowstats-2019-12-18 --type=mapping
+    elasticdump --input=https://source:6200/dpi_flowstats-2019-12-18 --output=http://localhost:6200/dpi_flowstats-2019-12-18 --type=data
