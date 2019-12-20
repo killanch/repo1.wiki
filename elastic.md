@@ -1,6 +1,7 @@
 ### elastic config default location
 ```
-/etc/elasticsearch/elasticsearch.yml
+    /etc/elasticsearch/elasticsearch.yml
+    /usr/local/etc/elasticsearch/elasticsearch.yml
 ```
 
 ### Empty buckets with dateHistogram:
